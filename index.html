@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Tv Repostería - Inicio</title>
+    <title>TV Repostería - Inicio</title>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
@@ -37,32 +37,54 @@
     <style>
         .float-anim { animation: float 5s ease-in-out infinite; }
         @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        
+        .social-btn {
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            transform: translateY(-3px);
+        }
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans transition-colors duration-300">
 
+<!-- Banner Superior -->
 <div class="bg-secondary text-white text-center py-2 text-sm font-semibold tracking-wide">
-    <i class="far fa-clock mr-2"></i> Agenda con 48hrs de anticipación
+    <i class="far fa-clock mr-2"></i> Agenda con 48hrs de anticipación | 
+    <a href="https://wa.me/56988844973" target="_blank" class="hover:underline ml-2">
+        <i class="fab fa-whatsapp"></i> +56 9 8884 4973
+    </a>
 </div>
 
+<!-- Navegación -->
 <nav class="sticky top-0 z-50 bg-white/90 dark:bg-card-dark/90 backdrop-blur-md shadow-sm transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
             <div class="flex-shrink-0 flex items-center gap-3">
-                <span class="font-script text-3xl text-primary font-bold">Tv Repostería</span>
+                <img src="https://i.postimg.cc/fy8vC6RP/172582480-314301286701036-2832058173383995414-n-waifu2x-art-noise1-scale.png" 
+                     alt="TV Repostería Logo" 
+                     class="h-12 w-12 rounded-full border-2 border-primary">
+                <span class="font-script text-3xl text-primary font-bold">TV Repostería</span>
             </div>
             <div class="hidden md:flex space-x-8 items-center">
-                <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition" href="index.html">Inicio</a>
-                <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition" href="catalogo.html">Ver Menú</a>
+                <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition" href="#inicio">Inicio</a>
+                <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition" href="#contacto">Contacto</a>
                 <a class="bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-0.5" href="catalogo.html">
                     Ordenar Ahora
+                </a>
+            </div>
+            <!-- Menú móvil -->
+            <div class="md:hidden">
+                <a class="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-full font-bold text-sm" href="catalogo.html">
+                    Ver Menú
                 </a>
             </div>
         </div>
     </div>
 </nav>
 
-<section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+<!-- Hero Section -->
+<section id="inicio" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
     <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-secondary/10 dark:bg-secondary/20 blur-3xl -z-10"></div>
     <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-primary/10 dark:bg-primary/20 blur-3xl -z-10"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,6 +101,9 @@
                     <a class="bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/40 transition transform hover:-translate-y-1 flex items-center justify-center gap-2" href="catalogo.html">
                         <span class="material-icons-outlined">restaurant_menu</span> Ver Menú
                     </a>
+                    <a href="https://wa.me/56988844973?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 rounded-full font-bold text-lg transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+                    </a>
                 </div>
                 <div class="pt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-gray-500 dark:text-gray-400">
                     <p>⭐ Productos caseros de la más alta calidad</p>
@@ -92,12 +117,132 @@
     </div>
 </section>
 
-<footer class="bg-gray-900 text-white pt-16 pb-8 text-center">
-    <p>© 2025 Tv Repostería. Todos los derechos reservados.</p>
+<!-- Sección de Contacto -->
+<section id="contacto" class="py-20 bg-white dark:bg-card-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                Contáctanos
+            </h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300">
+                Estamos aquí para endulzar tu día
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/56988844973?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" class="social-btn bg-[#25D366] hover:bg-[#20bd5a] text-white p-8 rounded-2xl shadow-lg text-center group">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-white/20 p-4 rounded-full">
+                        <i class="fab fa-whatsapp text-5xl"></i>
+                    </div>
+                </div>
+                <h3 class="font-bold text-xl mb-2">WhatsApp</h3>
+                <p class="text-white/90 text-sm mb-3">Haz tu pedido ahora</p>
+                <p class="font-semibold">+56 9 8884 4973</p>
+            </a>
+            
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/tvreposteria/" target="_blank" class="social-btn bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 text-white p-8 rounded-2xl shadow-lg text-center group">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-white/20 p-4 rounded-full">
+                        <i class="fab fa-instagram text-5xl"></i>
+                    </div>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Instagram</h3>
+                <p class="text-white/90 text-sm mb-3">Síguenos</p>
+                <p class="font-semibold">@tvreposteria</p>
+            </a>
+            
+            <!-- Facebook -->
+            <a href="https://web.facebook.com/tomas.vidal.73932/" target="_blank" class="social-btn bg-[#1877F2] hover:bg-[#166FE5] text-white p-8 rounded-2xl shadow-lg text-center group">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-white/20 p-4 rounded-full">
+                        <i class="fab fa-facebook-f text-5xl"></i>
+                    </div>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Facebook</h3>
+                <p class="text-white/90 text-sm mb-3">Visítanos</p>
+                <p class="font-semibold">TV Repostería</p>
+            </a>
+        </div>
+        
+        <!-- Información Adicional -->
+        <div class="mt-16 text-center bg-gradient-to-r from-primary/10 to-secondary/10 dark:from-primary/20 dark:to-secondary/20 p-8 rounded-2xl">
+            <p class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                <i class="far fa-clock text-primary mr-2"></i> Agenda tu pedido con anticipación
+            </p>
+            <p class="text-gray-600 dark:text-gray-400">
+                Recomendamos reservar con al menos 48 horas de anticipación para garantizar disponibilidad
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <!-- Columna 1: Logo y Descripción -->
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                    <img src="https://i.postimg.cc/fy8vC6RP/172582480-314301286701036-2832058173383995414-n-waifu2x-art-noise1-scale.png" 
+                         alt="TV Repostería" 
+                         class="h-12 w-12 rounded-full border-2 border-primary">
+                    <span class="font-script text-2xl text-primary font-bold">TV Repostería</span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Endulzando momentos especiales con amor y dedicación desde el corazón
+                </p>
+            </div>
+            
+            <!-- Columna 2: Enlaces Rápidos -->
+            <div class="text-center">
+                <h3 class="font-bold text-lg mb-4 text-white">Enlaces Rápidos</h3>
+                <ul class="space-y-2">
+                    <li><a href="#inicio" class="text-gray-400 hover:text-primary transition">Inicio</a></li>
+                    <li><a href="catalogo.html" class="text-gray-400 hover:text-primary transition">Ver Menú</a></li>
+                    <li><a href="#contacto" class="text-gray-400 hover:text-primary transition">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <!-- Columna 3: Redes Sociales -->
+            <div class="text-center md:text-right">
+                <h3 class="font-bold text-lg mb-4 text-white">Síguenos</h3>
+                <div class="flex justify-center md:justify-end gap-4">
+                    <a href="https://wa.me/56988844973" target="_blank" class="bg-[#25D366] hover:bg-[#20bd5a] w-10 h-10 rounded-full flex items-center justify-center transition transform hover:scale-110">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a>
+                    <a href="https://www.instagram.com/tvreposteria/" target="_blank" class="bg-gradient-to-br from-purple-600 to-pink-500 w-10 h-10 rounded-full flex items-center justify-center transition transform hover:scale-110">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://web.facebook.com/tomas.vidal.73932/" target="_blank" class="bg-[#1877F2] hover:bg-[#166FE5] w-10 h-10 rounded-full flex items-center justify-center transition transform hover:scale-110">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm mt-4">
+                    <i class="fas fa-phone-alt mr-2"></i>+56 9 8884 4973
+                </p>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8 text-center">
+            <p class="text-gray-400 text-sm">
+                © 2025 TV Repostería. Todos los derechos reservados. | Hecho con ❤️ y 🍰
+            </p>
+        </div>
+    </div>
 </footer>
 
-<a class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition transform hover:scale-110 animate-bounce group" href="https://wa.me/" target="_blank">
-    <i class="fab fa-whatsapp text-4xl"></i>
+<!-- Botón Flotante de WhatsApp -->
+<a class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:shadow-3xl transition transform hover:scale-110 group" 
+   href="https://wa.me/56988844973?text=Hola%2C%20quiero%20hacer%20un%20pedido" 
+   target="_blank"
+   title="Chatea con nosotros">
+    <i class="fab fa-whatsapp text-4xl group-hover:animate-bounce"></i>
+    <span class="absolute -top-10 right-0 bg-gray-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+        ¡Haz tu pedido!
+    </span>
 </a>
 
 </body>

@@ -3,10 +3,12 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Tv Repostería - Catálogo</title>
+    <title>TV Repostería - Catálogo</title>
+    <meta name="description" content="Descubre nuestros deliciosos postres artesanales. Tortas, cupcakes y dulces hechos con amor.">
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -35,35 +37,87 @@
 </head>
 <body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300 min-h-screen flex flex-col font-body">
 
+    <!-- Navegación -->
     <nav class="sticky top-0 z-50 bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <a href="index.html" class="flex items-center space-x-3">
-                    <span class="font-display text-3xl text-primary font-bold hidden sm:block">Tv Repostería</span>
+                    <img src="https://i.postimg.cc/fy8vC6RP/172582480-314301286701036-2832058173383995414-n-waifu2x-art-noise1-scale.png" 
+                         alt="TV Repostería" 
+                         class="h-10 w-10 rounded-full border-2 border-primary">
+                    <span class="font-display text-3xl text-primary font-bold hidden sm:block">TV Repostería</span>
                 </a>
-                <a href="index.html" class="font-medium hover:text-primary transition-colors">← Volver al Inicio</a>
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/56988844973" target="_blank" class="hidden sm:flex items-center gap-2 text-gray-600 hover:text-primary transition">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span class="text-sm font-medium">+56 9 8884 4973</span>
+                    </a>
+                    <a href="index.html" class="font-medium hover:text-primary transition-colors flex items-center gap-1">
+                        <span class="material-icons-outlined text-sm">arrow_back</span>
+                        <span>Inicio</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <header class="bg-surface-light dark:bg-surface-dark py-12 md:py-16 text-center">
-        <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">
-            Dulces Momentos <span class="text-primary italic">Hechos en Casa</span>
-        </h1>
-        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-            Descubre nuestra selección de postres premium. Precios siempre actualizados.
-        </p>
+    <!-- Header -->
+    <header class="bg-gradient-to-br from-primary/5 via-background-light to-secondary/5 dark:from-primary/10 dark:via-background-dark dark:to-secondary/10 py-12 md:py-16 text-center border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">
+                Dulces Momentos <span class="text-primary italic">Hechos en Casa</span>
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-6">
+                Descubre nuestra selección de postres premium con precios actualizados en tiempo real.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 items-center">
+                <span class="inline-flex items-center gap-2 bg-white dark:bg-surface-dark px-4 py-2 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                    <span class="material-icons-outlined text-primary text-sm">check_circle</span>
+                    <span class="text-sm font-medium">100% Artesanal</span>
+                </span>
+                <span class="inline-flex items-center gap-2 bg-white dark:bg-surface-dark px-4 py-2 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                    <span class="material-icons-outlined text-primary text-sm">schedule</span>
+                    <span class="text-sm font-medium">Entrega en 48hrs</span>
+                </span>
+                <span class="inline-flex items-center gap-2 bg-white dark:bg-surface-dark px-4 py-2 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                    <span class="material-icons-outlined text-primary text-sm">favorite</span>
+                    <span class="text-sm font-medium">Hecho con Amor</span>
+                </span>
+            </div>
+        </div>
     </header>
 
+    <!-- Filtros -->
     <main class="flex-grow py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="flex flex-wrap justify-center gap-4 mb-12">
-            <button class="filter-btn px-6 py-2 rounded-full bg-primary text-white font-medium shadow-md transition-all" data-filter="Todos">Todos</button>
-            <button class="filter-btn px-6 py-2 rounded-full bg-surface-light border border-gray-200 text-gray-700 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Tortas">Tortas</button>
-            <button class="filter-btn px-6 py-2 rounded-full bg-surface-light border border-gray-200 text-gray-700 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Cóctel Dulce">Cóctel</button>
-            <button class="filter-btn px-6 py-2 rounded-full bg-surface-light border border-gray-200 text-gray-700 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Otros">Otros</button>
+        <div class="mb-8">
+            <div class="flex flex-wrap justify-center gap-3 mb-4">
+                <button class="filter-btn px-6 py-2.5 rounded-full bg-primary text-white font-medium shadow-lg transition-all transform hover:scale-105" data-filter="Todos">
+                    Todos
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Tortas">
+                    Tortas
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Cóctel Dulce">
+                    Cóctel Dulce
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Cóctel Salado">
+                    Cóctel Salado
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Pasteles (Individuales)">
+                    Pasteles
+                </button>
+                <button class="filter-btn px-6 py-2.5 rounded-full bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:border-primary hover:text-primary transition-all" data-filter="Otros">
+                    Otros
+                </button>
+            </div>
+            <p class="text-center text-sm text-gray-500 dark:text-gray-400">
+                <span class="material-icons-outlined text-xs align-middle">inventory</span>
+                <span id="product-counter">Cargando productos...</span>
+            </p>
         </div>
 
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Grid de Productos -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <div class="col-span-full text-center py-20">
                 <span class="material-icons-outlined animate-spin text-4xl text-primary">sync</span>
                 <p class="mt-2 text-gray-500">Cargando productos del horno...</p>
@@ -71,10 +125,73 @@
         </div>
     </main>
 
-    <footer class="bg-surface-light dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800 pt-16 pb-8 text-center text-xs">
-        © 2025 Tv Repostería.
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Logo y Descripción -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <img src="https://i.postimg.cc/fy8vC6RP/172582480-314301286701036-2832058173383995414-n-waifu2x-art-noise1-scale.png" 
+                             alt="TV Repostería" 
+                             class="h-12 w-12 rounded-full border-2 border-primary">
+                        <span class="font-display text-2xl text-primary font-bold">TV Repostería</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Endulzando momentos especiales con amor y dedicación
+                    </p>
+                </div>
+                
+                <!-- Enlaces -->
+                <div class="text-center">
+                    <h3 class="font-bold text-lg mb-4">Enlaces</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition">Inicio</a></li>
+                        <li><a href="catalogo.html" class="text-gray-400 hover:text-primary transition">Catálogo</a></li>
+                        <li><a href="https://wa.me/56988844973" target="_blank" class="text-gray-400 hover:text-primary transition">Hacer Pedido</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contacto -->
+                <div class="text-center md:text-right">
+                    <h3 class="font-bold text-lg mb-4">Contacto</h3>
+                    <div class="flex justify-center md:justify-end gap-3 mb-4">
+                        <a href="https://wa.me/56988844973" target="_blank" class="bg-[#25D366] hover:bg-[#20bd5a] w-10 h-10 rounded-full flex items-center justify-center transition transform hover:scale-110">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/tvreposteria/" target="_blank" class="bg-gradient-to-br from-purple-600 to-pink-500 w-10 h-10 rounded-full flex items-center justify-center transition transform hover:scale-110">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://web.facebook.com/tomas.vidal.73932/" target="_blank" class="bg-[#1877F2] hover:bg-[#166FE5] w-10 h-10 rounded-full flex items-center justify-center transition transform hover:scale-110">
+                            <i class="fab fa-facebook-f text-lg"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        <i class="fas fa-phone-alt mr-2"></i>+56 9 8884 4973
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 TV Repostería. Todos los derechos reservados. | Hecho con ❤️ y 🍰
+                </p>
+            </div>
+        </div>
     </footer>
 
+    <!-- Botón Flotante WhatsApp -->
+    <a class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110 group" 
+       href="https://wa.me/56988844973?text=Hola%2C%20quiero%20hacer%20un%20pedido" 
+       target="_blank"
+       title="Chatea con nosotros">
+        <i class="fab fa-whatsapp text-4xl"></i>
+        <span class="absolute -top-10 right-0 bg-gray-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow-lg">
+            ¡Escríbenos!
+        </span>
+    </a>
+
+    <!-- Script -->
     <script type="module" src="app.js"></script>
 </body>
 </html>
