@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pastelería de Mamá</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        body { font-family: sans-serif; background: #fdfbf7; padding: 20px; }
+        .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .tarjeta { border: 1px solid #ddd; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .tarjeta img { width: 100%; height: 200px; object-fit: cover; }
+        .contenido { padding: 15px; }
+        .precio { color: #d946ef; font-weight: bold; font-size: 1.2em; }
+        select { width: 100%; padding: 8px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <h1>🍰 Nuestras Delicias</h1>
+    <div id="contenedor-tortas" class="galeria">
+        <p>Cargando productos del horno...</p>
+    </div>
+
+    <script>
+        // 2. CONFIGURACIÓN (Usa las mismas claves que pusiste en secrets.toml)
+        const SUPABASE_URL = 'AQUI_TU_PROJECT_URL';
+        const SUPABASE_ANON_KEY = 'AQUI_TU_ANON_KEY';
+
+        // Iniciamos el cliente
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function cargarProductos() {
+            // 3. Pedimos los productos y sus variaciones a la base de datos
+            const { data: productos, error } = await supabase
+                .from('productos')
+                .select(`
+                    id, 
+                    nombre, 
+                    descripcion, 
+                    imagen_url,
+                    variaciones ( nombre, precio )
+                `)
+                .eq('activo', true); // Solo los activos
+
+            if (error) {
+                console.error('Error:', error);
+                return;
+            }
+
+            // 4. Dibujamos cada torta en el HTML
+            const contenedor = document.getElementById('contenedor-tortas');
+            contenedor.innerHTML = ''; // Limpiamos el mensaje de carga
+
+            productos.forEach(prod => {
+                // Creamos las opciones del selector de tamaño
+                let opcionesHTML = prod.variaciones.map(v => 
+                    `<option>Tamaño: ${v.nombre} - $${v.precio}</option>`
+                ).join('');
+
+                // Creamos la tarjeta HTML
+                const tarjeta = `
+                    <div class="tarjeta">
+                        <img src="${prod.imagen_url}" alt="${prod.nombre}">
+                        <div class="contenido">
+                            <h3>${prod.nombre}</h3>
+                            <p>${prod.descripcion || 'Sin descripción'}</p>
+                            <select>${opcionesHTML}</select>
+                            <br><br>
+                            <button style="width:100%; background:#d946ef; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                `;
+                contenedor.innerHTML += tarjeta;
+            });
+        }
+
+        // Ejecutar al abrir la página
+        cargarProductos();
+    </script>
+
+</body>
+</html>
