@@ -12,12 +12,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        primary: "#D9007E", // Magenta TV Repostería
-                        secondary: "#009999", // Teal
-                        bglight: "#FFF5F8", // Fondo rosado muy suave
+                        primary: "#D9007E",
+                        secondary: "#009999",
+                        "primary-hover": "#b00066",
+                        "background-light": "#FDF2F8",
+                        "background-dark": "#1a1a1a",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#2d2d2d",
+                        "text-light": "#333333",
+                        "text-dark": "#E5E5E5",
                     },
                     fontFamily: {
                         script: ["'Dancing Script'", "cursive"],
@@ -28,125 +35,70 @@
         };
     </script>
     <style>
-        .float-anim { animation: float 6s ease-in-out infinite; }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        .float-anim { animation: float 5s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
     </style>
 </head>
-<body class="bg-bglight text-gray-800 font-sans">
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans transition-colors duration-300">
 
-    <div class="bg-secondary text-white text-center py-2 text-sm font-semibold tracking-wide">
-        <i class="far fa-clock mr-2"></i> Agenda con 48hrs de anticipación
+<div class="bg-secondary text-white text-center py-2 text-sm font-semibold tracking-wide">
+    <i class="far fa-clock mr-2"></i> Agenda con 48hrs de anticipación
+</div>
+
+<nav class="sticky top-0 z-50 bg-white/90 dark:bg-card-dark/90 backdrop-blur-md shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex-shrink-0 flex items-center gap-3">
+                <span class="font-script text-3xl text-primary font-bold">Tv Repostería</span>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition" href="index.html">Inicio</a>
+                <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition" href="catalogo.html">Ver Menú</a>
+                <a class="bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-0.5" href="catalogo.html">
+                    Ordenar Ahora
+                </a>
+            </div>
+        </div>
     </div>
+</nav>
 
-    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">TV</div>
-                    <span class="font-script text-3xl text-primary font-bold">Tv Repostería</span>
-                </div>
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a class="text-primary font-bold transition" href="index.html">Inicio</a>
-                    <a class="text-gray-600 hover:text-primary transition" href="catalogo.html">Catálogo</a>
-                    <a class="bg-primary hover:bg-pink-700 text-white px-6 py-2 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-0.5" href="catalogo.html">
-                        Ordenar Ahora
+<section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-secondary/10 dark:bg-secondary/20 blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-primary/10 dark:bg-primary/20 blur-3xl -z-10"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left space-y-6">
+                <span class="inline-block py-1 px-3 rounded-full bg-pink-100 dark:bg-pink-900/30 text-primary text-sm font-bold uppercase tracking-wider mb-2">Hecho con amor</span>
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-gray-900 dark:text-white">
+                    Repostería casera <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600 font-script block mt-2 text-6xl lg:text-8xl">Premium</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                    Disfruta de la dulzura de nuestros postres artesanales. Tortas personalizadas, cupcakes y delicias horneadas especialmente para ti.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a class="bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/40 transition transform hover:-translate-y-1 flex items-center justify-center gap-2" href="catalogo.html">
+                        <span class="material-icons-outlined">restaurant_menu</span> Ver Menú
                     </a>
                 </div>
-            </div>
-        </div>
-    </nav>
-
-    <section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                
-                <div class="text-center lg:text-left space-y-6 z-10">
-                    <span class="inline-block py-1 px-4 rounded-full bg-pink-100 text-primary text-xs font-extrabold uppercase tracking-widest mb-2">Hecho con amor</span>
-                    <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-gray-900">
-                        Repostería casera <br>
-                        <span class="font-script text-primary text-7xl lg:text-8xl block mt-2">Premium</span>
-                    </h1>
-                    <p class="text-lg text-gray-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                        Disfruta de la dulzura de nuestros postres artesanales. Tortas personalizadas, cupcakes y delicias horneadas especialmente para ti.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-                        <a class="bg-primary hover:bg-pink-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/40 transition transform hover:-translate-y-1 flex items-center justify-center gap-2" href="catalogo.html">
-                            <span class="material-icons-outlined">cake</span> Ver Menú
-                        </a>
-                        <a class="bg-white border-2 border-gray-100 text-gray-700 hover:border-primary hover:text-primary px-8 py-4 rounded-full font-bold text-lg shadow-sm transition flex items-center justify-center gap-2" href="https://wa.me/56912345678">
-                            Contáctanos
-                        </a>
-                    </div>
-                    
-                    <div class="pt-6 flex items-center justify-center lg:justify-start gap-4">
-                        <div class="flex -space-x-2">
-                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=1" alt="Cliente">
-                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=5" alt="Cliente">
-                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=3" alt="Cliente">
-                        </div>
-                        <p class="text-sm text-gray-500 font-medium">Más de 500 clientes felices</p>
-                    </div>
-                </div>
-
-                <div class="relative lg:h-[600px] flex items-center justify-center">
-                    <div class="absolute w-[500px] h-[500px] bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full blur-3xl -z-10"></div>
-                    <img class="float-anim relative z-10 w-full max-w-md object-cover rounded-3xl shadow-2xl rotate-3 hover:rotate-0 transition duration-700" 
-                         src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
-                         alt="Torta Premium">
-                    
-                    <div class="absolute bottom-10 left-0 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce">
-                        <div class="bg-yellow-100 p-2 rounded-full text-yellow-500">
-                            <span class="material-icons-outlined">star</span>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 font-bold uppercase">Calidad</p>
-                            <p class="font-bold text-gray-800">5 Estrellas</p>
-                        </div>
-                    </div>
+                <div class="pt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-gray-500 dark:text-gray-400">
+                    <p>⭐ Productos caseros de la más alta calidad</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="p-8 rounded-3xl bg-pink-50 hover:shadow-lg transition">
-                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">100% Casero</h3>
-                    <p class="text-gray-500 text-sm">Sin premezclas. Recetas tradicionales.</p>
-                </div>
-                <div class="p-8 rounded-3xl bg-teal-50 hover:shadow-lg transition">
-                    <div class="w-16 h-16 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Ingredientes Premium</h3>
-                    <p class="text-gray-500 text-sm">Mantequilla real y chocolates finos.</p>
-                </div>
-                <div class="p-8 rounded-3xl bg-yellow-50 hover:shadow-lg transition">
-                    <div class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
-                        <i class="fas fa-truck"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Delivery Seguro</h3>
-                    <p class="text-gray-500 text-sm">Llega perfecto a tu celebración.</p>
-                </div>
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+                <div class="absolute w-[90%] h-[90%] bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full blur-2xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                <img class="float-anim relative z-10 w-full max-w-md lg:max-w-lg object-contain drop-shadow-2xl rounded-3xl transform rotate-3 hover:rotate-0 transition duration-500" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Torta Premium"/>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <span class="font-script text-4xl text-primary">Tv Repostería</span>
-            <p class="text-gray-400 mt-4 text-sm">Llevando dulzura a tu hogar con la mejor repostería casera.</p>
-            <p class="text-gray-600 text-xs mt-8">© 2025 Todos los derechos reservados.</p>
-        </div>
-    </footer>
+<footer class="bg-gray-900 text-white pt-16 pb-8 text-center">
+    <p>© 2025 Tv Repostería. Todos los derechos reservados.</p>
+</footer>
 
-    <a href="https://wa.me/56912345678" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition transform hover:scale-110 animate-bounce">
-        <i class="fab fa-whatsapp text-4xl"></i>
-    </a>
+<a class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition transform hover:scale-110 animate-bounce group" href="https://wa.me/" target="_blank">
+    <i class="fab fa-whatsapp text-4xl"></i>
+</a>
 
 </body>
 </html>

@@ -1,13 +1,12 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
 
-// --- ⚠️ TUS CREDENCIALES AQUI ---
-const SUPABASE_URL = 'TU_URL_DE_SUPABASE'; // Pégalos aquí
-const SUPABASE_KEY = 'TU_KEY_DE_SUPABASE'; // Pégalos aquí
-const whatsappNumber = "56912345678"; // Tu número real
+// --- TUS CREDENCIALES DE SUPABASE ---
+const SUPABASE_URL = 'TU_URL_AQUI'; // <--- Poner URL de Project Settings
+const SUPABASE_KEY = 'TU_API_KEY_AQUI'; // <--- Poner API Key (anon public)
+const whatsappNumber = "56912345678"; // Tu número
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// Formateador de dinero Chileno
 const formatter = new Intl.NumberFormat('es-CL', {
     style: 'currency',
     currency: 'CLP',
@@ -18,7 +17,6 @@ export async function cargarCatalogo() {
     const contenedor = document.getElementById('product-grid');
     if (!contenedor) return;
 
-    // 1. Obtener productos de BD
     const { data: productos, error } = await supabase
         .from('recetas')
         .select('*')
@@ -26,48 +24,43 @@ export async function cargarCatalogo() {
 
     if (error) {
         console.error('Error:', error);
-        contenedor.innerHTML = '<p class="text-center col-span-full text-red-500">Hubo un problema cargando el menú.</p>';
+        contenedor.innerHTML = '<p class="text-center text-red-500 col-span-full">Error conectando con la base de datos. Verifica las credenciales en app.js</p>';
         return;
     }
 
-    // 2. Limpiar
+    if (productos.length === 0) {
+        contenedor.innerHTML = '<p class="text-center text-gray-500 col-span-full">No hay productos en el catálogo aún.</p>';
+        return;
+    }
+
     contenedor.innerHTML = '';
 
-    // 3. Generar Tarjetas con Diseño Premium
+    // Generar tarjeta con diseño STITCH
     productos.forEach(prod => {
-        // Imagen por defecto si no tiene
         const img = prod.imagen_url || 'https://images.unsplash.com/photo-1563729768-397d69780073?q=80&w=800';
         const precio = formatter.format(prod.precio_venta || 0);
-        const cat = prod.categoria || 'General';
+        const categoria = prod.categoria || 'General';
 
-        // HTML DE LA TARJETA (DISEÑO SCREEN1.PNG)
+        // Este HTML es idéntico al diseño bonito que mandaste
         const cardHTML = `
-            <div class="group bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 flex flex-col product-card" data-category="${cat}">
-                
-                <div class="relative h-64 overflow-hidden bg-gray-100">
-                    <img alt="${prod.nombre}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="${img}"/>
-                    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-800 shadow-sm">
-                        ${cat}
+            <div class="group bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-300 flex flex-col product-card" data-category="${categoria}">
+                <div class="relative h-64 overflow-hidden">
+                    <img alt="${prod.nombre}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="${img}"/>
+                    <div class="absolute top-3 right-3 bg-white dark:bg-gray-900 px-2 py-1 rounded-md text-xs font-bold uppercase tracking-wide text-gray-800 dark:text-gray-200 shadow-sm">
+                        ${categoria}
                     </div>
                 </div>
-
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="font-sans text-xl font-bold text-gray-900 mb-2 leading-tight">${prod.nombre}</h3>
-                    <p class="text-gray-500 text-sm mb-6 line-clamp-2 leading-relaxed">
-                        Exquisita preparación artesanal con los mejores ingredientes seleccionados.
-                    </p>
-                    
-                    <div class="mt-auto pt-4 border-t border-gray-50 flex flex-col gap-4">
+                <div class="p-5 flex flex-col flex-grow">
+                    <h3 class="font-heading text-xl font-bold text-gray-900 dark:text-white mb-2">${prod.nombre}</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 line-clamp-2">Producto artesanal de calidad premium.</p>
+                    <div class="mt-auto pt-4 border-t border-gray-100 dark:border-gray-700 flex flex-col gap-3">
                         <div class="flex justify-between items-baseline">
-                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">Precio Desde</span>
-                            <span class="text-xl font-extrabold text-primary">${precio}</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400 uppercase font-semibold">Precio</span>
+                            <span class="text-lg font-bold text-primary">${precio}</span>
                         </div>
-                        
-                        <a href="https://wa.me/${whatsappNumber}?text=Hola! Quiero cotizar: ${encodeURIComponent(prod.nombre)}" 
-                           target="_blank"
-                           class="w-full py-3 px-4 bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl font-bold text-sm transition-all duration-300 flex justify-center items-center gap-2 group-hover:shadow-lg group-hover:shadow-primary/20">
-                            <span>Ver opciones</span>
-                            <i class="fas fa-arrow-right text-xs"></i>
+                        <a href="https://wa.me/${whatsappNumber}?text=Hola, quiero pedir: ${encodeURIComponent(prod.nombre)}" target="_blank" class="w-full py-2.5 px-4 bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-lg font-medium transition-colors duration-200 flex justify-center items-center gap-2">
+                            <span>Pedir</span>
+                            <span class="material-icons-outlined text-sm">whatsapp</span>
                         </a>
                     </div>
                 </div>
@@ -77,30 +70,28 @@ export async function cargarCatalogo() {
     });
 }
 
-// Filtros
+// Lógica de Filtros
 function setupFilters() {
     const buttons = document.querySelectorAll('.filter-btn');
     buttons.forEach(btn => {
         btn.addEventListener('click', (e) => {
-            // Estilos
+            // Reset estilos
             buttons.forEach(b => {
-                b.classList.remove('bg-primary', 'text-white', 'shadow-md');
-                b.classList.add('bg-white', 'text-gray-600', 'border');
+                b.classList.remove('bg-primary', 'text-white');
+                b.classList.add('bg-surface-light', 'text-gray-700', 'border');
             });
-            e.target.classList.remove('bg-white', 'text-gray-600', 'border');
-            e.target.classList.add('bg-primary', 'text-white', 'shadow-md');
+            // Estilo activo
+            e.target.classList.remove('bg-surface-light', 'text-gray-700', 'border');
+            e.target.classList.add('bg-primary', 'text-white');
 
-            // Lógica
             const filter = e.target.dataset.filter;
             const cards = document.querySelectorAll('.product-card');
             
             cards.forEach(card => {
                 if (filter === 'Todos' || card.dataset.category === filter) {
-                    card.classList.remove('hidden');
-                    card.classList.add('flex');
+                    card.style.display = 'flex';
                 } else {
-                    card.classList.add('hidden');
-                    card.classList.remove('flex');
+                    card.style.display = 'none';
                 }
             });
         });
