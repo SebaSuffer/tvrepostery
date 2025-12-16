@@ -1,85 +1,152 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Pastelería de Mamá</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tv Repostería - Inicio</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D9007E", // Magenta TV Repostería
+                        secondary: "#009999", // Teal
+                        bglight: "#FFF5F8", // Fondo rosado muy suave
+                    },
+                    fontFamily: {
+                        script: ["'Dancing Script'", "cursive"],
+                        sans: ["'Nunito'", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
     <style>
-        body { font-family: sans-serif; background: #fdfbf7; padding: 20px; }
-        .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        .tarjeta { border: 1px solid #ddd; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .tarjeta img { width: 100%; height: 200px; object-fit: cover; }
-        .contenido { padding: 15px; }
-        .precio { color: #d946ef; font-weight: bold; font-size: 1.2em; }
-        select { width: 100%; padding: 8px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
     </style>
 </head>
-<body>
+<body class="bg-bglight text-gray-800 font-sans">
 
-    <h1>🍰 Nuestras Delicias</h1>
-    <div id="contenedor-tortas" class="galeria">
-        <p>Cargando productos del horno...</p>
+    <div class="bg-secondary text-white text-center py-2 text-sm font-semibold tracking-wide">
+        <i class="far fa-clock mr-2"></i> Agenda con 48hrs de anticipación
     </div>
 
-    <script>
-        // 2. CONFIGURACIÓN (Usa las mismas claves que pusiste en secrets.toml)
-        const SUPABASE_URL = 'AQUI_TU_PROJECT_URL';
-        const SUPABASE_ANON_KEY = 'AQUI_TU_ANON_KEY';
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">TV</div>
+                    <span class="font-script text-3xl text-primary font-bold">Tv Repostería</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a class="text-primary font-bold transition" href="index.html">Inicio</a>
+                    <a class="text-gray-600 hover:text-primary transition" href="catalogo.html">Catálogo</a>
+                    <a class="bg-primary hover:bg-pink-700 text-white px-6 py-2 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-0.5" href="catalogo.html">
+                        Ordenar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-        // Iniciamos el cliente
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="text-center lg:text-left space-y-6 z-10">
+                    <span class="inline-block py-1 px-4 rounded-full bg-pink-100 text-primary text-xs font-extrabold uppercase tracking-widest mb-2">Hecho con amor</span>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-gray-900">
+                        Repostería casera <br>
+                        <span class="font-script text-primary text-7xl lg:text-8xl block mt-2">Premium</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        Disfruta de la dulzura de nuestros postres artesanales. Tortas personalizadas, cupcakes y delicias horneadas especialmente para ti.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a class="bg-primary hover:bg-pink-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/40 transition transform hover:-translate-y-1 flex items-center justify-center gap-2" href="catalogo.html">
+                            <span class="material-icons-outlined">cake</span> Ver Menú
+                        </a>
+                        <a class="bg-white border-2 border-gray-100 text-gray-700 hover:border-primary hover:text-primary px-8 py-4 rounded-full font-bold text-lg shadow-sm transition flex items-center justify-center gap-2" href="https://wa.me/56912345678">
+                            Contáctanos
+                        </a>
+                    </div>
+                    
+                    <div class="pt-6 flex items-center justify-center lg:justify-start gap-4">
+                        <div class="flex -space-x-2">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=1" alt="Cliente">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=5" alt="Cliente">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=3" alt="Cliente">
+                        </div>
+                        <p class="text-sm text-gray-500 font-medium">Más de 500 clientes felices</p>
+                    </div>
+                </div>
 
-        async function cargarProductos() {
-            // 3. Pedimos los productos y sus variaciones a la base de datos
-            const { data: productos, error } = await supabase
-                .from('productos')
-                .select(`
-                    id, 
-                    nombre, 
-                    descripcion, 
-                    imagen_url,
-                    variaciones ( nombre, precio )
-                `)
-                .eq('activo', true); // Solo los activos
-
-            if (error) {
-                console.error('Error:', error);
-                return;
-            }
-
-            // 4. Dibujamos cada torta en el HTML
-            const contenedor = document.getElementById('contenedor-tortas');
-            contenedor.innerHTML = ''; // Limpiamos el mensaje de carga
-
-            productos.forEach(prod => {
-                // Creamos las opciones del selector de tamaño
-                let opcionesHTML = prod.variaciones.map(v => 
-                    `<option>Tamaño: ${v.nombre} - $${v.precio}</option>`
-                ).join('');
-
-                // Creamos la tarjeta HTML
-                const tarjeta = `
-                    <div class="tarjeta">
-                        <img src="${prod.imagen_url}" alt="${prod.nombre}">
-                        <div class="contenido">
-                            <h3>${prod.nombre}</h3>
-                            <p>${prod.descripcion || 'Sin descripción'}</p>
-                            <select>${opcionesHTML}</select>
-                            <br><br>
-                            <button style="width:100%; background:#d946ef; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">
-                                Añadir al Carrito
-                            </button>
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <div class="absolute w-[500px] h-[500px] bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full blur-3xl -z-10"></div>
+                    <img class="float-anim relative z-10 w-full max-w-md object-cover rounded-3xl shadow-2xl rotate-3 hover:rotate-0 transition duration-700" 
+                         src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Torta Premium">
+                    
+                    <div class="absolute bottom-10 left-0 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce">
+                        <div class="bg-yellow-100 p-2 rounded-full text-yellow-500">
+                            <span class="material-icons-outlined">star</span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase">Calidad</p>
+                            <p class="font-bold text-gray-800">5 Estrellas</p>
                         </div>
                     </div>
-                `;
-                contenedor.innerHTML += tarjeta;
-            });
-        }
+                </div>
+            </div>
+        </div>
+    </section>
 
-        // Ejecutar al abrir la página
-        cargarProductos();
-    </script>
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 rounded-3xl bg-pink-50 hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">100% Casero</h3>
+                    <p class="text-gray-500 text-sm">Sin premezclas. Recetas tradicionales.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-teal-50 hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Ingredientes Premium</h3>
+                    <p class="text-gray-500 text-sm">Mantequilla real y chocolates finos.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-yellow-50 hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Delivery Seguro</h3>
+                    <p class="text-gray-500 text-sm">Llega perfecto a tu celebración.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <span class="font-script text-4xl text-primary">Tv Repostería</span>
+            <p class="text-gray-400 mt-4 text-sm">Llevando dulzura a tu hogar con la mejor repostería casera.</p>
+            <p class="text-gray-600 text-xs mt-8">© 2025 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56912345678" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl transition transform hover:scale-110 animate-bounce">
+        <i class="fab fa-whatsapp text-4xl"></i>
+    </a>
 
 </body>
 </html>

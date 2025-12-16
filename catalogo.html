@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Catálogo - Tv Repostería</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D9007E",
+                        secondary: "#009999",
+                        bglight: "#FFF9F5",
+                    },
+                    fontFamily: {
+                        script: ["'Dancing Script'", "cursive"],
+                        sans: ["'Nunito'", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-bglight text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="font-script text-3xl text-primary font-bold">Tv Repostería</span>
+                </a>
+                <a href="index.html" class="text-sm font-bold text-gray-500 hover:text-primary transition">← Volver al Inicio</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white py-12 text-center shadow-sm">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-gray-900">
+            Dulces Momentos <span class="text-primary font-script">Hechos en Casa</span>
+        </h1>
+        <p class="text-gray-500 max-w-xl mx-auto">
+            Descubre nuestra selección de postres premium. Desde tortas personalizadas hasta opciones saludables sin azúcar.
+        </p>
+    </header>
+
+    <main class="flex-grow py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button class="filter-btn px-6 py-2 rounded-full bg-primary text-white font-bold shadow-md transform hover:-translate-y-0.5 transition" data-filter="Todos">Todos</button>
+            <button class="filter-btn px-6 py-2 rounded-full bg-white border border-gray-200 text-gray-600 font-bold hover:border-primary hover:text-primary transition" data-filter="Tortas">Tortas</button>
+            <button class="filter-btn px-6 py-2 rounded-full bg-white border border-gray-200 text-gray-600 font-bold hover:border-primary hover:text-primary transition" data-filter="Cóctel Dulce">Cóctel</button>
+            <button class="filter-btn px-6 py-2 rounded-full bg-white border border-gray-200 text-gray-600 font-bold hover:border-primary hover:text-primary transition flex items-center gap-2" data-filter="Sin Azúcar">
+                <span class="material-icons-outlined text-sm">spa</span> Sin Azúcar
+            </button>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <div class="col-span-full text-center py-20">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary mb-2"></div>
+                <p class="text-gray-400 text-sm">Sacando productos del horno...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8 text-center text-xs">
+        <p>© 2025 Tv Repostería. Todos los derechos reservados.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
